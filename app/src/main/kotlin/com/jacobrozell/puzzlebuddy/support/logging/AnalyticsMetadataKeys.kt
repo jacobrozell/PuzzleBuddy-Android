@@ -49,6 +49,8 @@ object AnalyticsMetadataKeys {
         "milestone_id",
         "reason",
         "duration_bucket",
+        "widget_kind",
+        "widget_action",
     )
 
     val crashlyticsParameters = setOf(

@@ -128,6 +128,29 @@ class FirebaseAnalyticsEventMappingTest {
     }
 
     @Test
+    fun mapsWidgetOpenWithoutAPuzzleTitle() {
+        val event = FirebaseAnalyticsEventMapping.map(
+            LogEntry(
+                timestamp = Date(),
+                level = LogLevel.INFO,
+                category = LogCategory.UI,
+                eventName = "widget_opened",
+                message = "Widget opened the app.",
+                metadata = mapOf(
+                    "widget_kind" to "collection",
+                    "widget_action" to "stats",
+                    "puzzle_title" to "Coastal Town",
+                ),
+            ),
+            appVersion = "1.2.0",
+        )
+        assertEquals("widget_opened", event?.name)
+        assertEquals("collection", event?.parameters?.get("widget_kind"))
+        assertEquals("stats", event?.parameters?.get("widget_action"))
+        assertNull(event?.parameters?.get("puzzle_title"))
+    }
+
+    @Test
     fun ignoresUnmappedEvents() {
         val entry = LogEntry(
             timestamp = Date(),

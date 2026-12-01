@@ -37,6 +37,7 @@ object FirebaseAnalyticsEventMapping {
         "demo_data_removed",
         "session_snapshot",
         "milestone_reached",
+        "widget_opened",
     )
 
     private val firebaseNameOverrides = mapOf(

@@ -38,3 +38,4 @@ Android allowlists match iOS tag `1.1.0`. The app version is 1.1.0 (2). Call sit
 **Allowlisted, no Android call site**
 
 - `puzzle_backup_restored` — restore UI is not in 1.1, same as iOS Settings
+- `widget_opened` — iOS 1.2.0 home screen widgets. Allowlisted so the working trees match. Android has no widget and does not fire it. CI still diffs against iOS tag `1.1.0`, which does not have this event.
